@@ -47,6 +47,7 @@ Follow Section 6 of the execution plan. Set A and Set B data must exist first.
 
 ## Build the report
 
+    FIG_WIDTH=3.5 py -3.11 python/plots.py --figures report/figures --tables scratch
     py -3.11 python/make_report_tables.py
     py -3.11 python/check_report_numbers.py
     cd report

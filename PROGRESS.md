@@ -114,7 +114,7 @@ $CO_B = 16$ is 7.1% faster than $CO_B = 8$, which is outside the 2% rule, so it 
 ## 8. Next Actions
 
 1. Done: the group reviewed and approved the results and the changes listed in [DECISIONS.md](DECISIONS.md).
-2. Done: report drafted in LaTeX (`report/report.pdf`, 23 pages). The group still needs to read it, and the Literature Review should be checked against the Phase 1 document.
+2. Done: report drafted in LaTeX in IEEE conference format (`report/report.pdf`, 10 pages). The group still needs to read it, and the Literature Review should be checked against the Phase 1 document.
 3. Done: code package built (`convbench_code.zip`, Section 9.3), including the report.
 
 ---

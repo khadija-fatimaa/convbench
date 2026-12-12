@@ -64,8 +64,8 @@ add([(t[8] - t[16]) / t[8] * 100])
 
 # Prose: drop preamble, references, comments and citation markers.
 text = open("report/report.tex", encoding="utf8").read()
-text = text[text.index(r"\begin{document}"):text.index(r"\section*{References}")]
-text = re.sub(r"\\(label|ref|gentable|fig|input|section|subsection)(\[[^\]]*\])?\{[^}]*\}", " ", text)
+text = text[text.index(r"\begin{document}"):text.index(r"\begin{thebibliography}")]
+text = re.sub(r"\\(label|ref|cite|gentable|gentablewide|fig|figwide|input|section|subsection)(\[[^\]]*\])?\{[^}]*\}", " ", text)
 text = re.sub(r"\[\d+\]", " ", text)
 text = re.sub(r"\b[VABT]\d+\b|\bGap \d\b|\bO\d\b", " ", text)
 found = re.findall(r"(?<![\w.])\d[\d,]*\.?\d*", text)
@@ -82,5 +82,5 @@ print(f"{len(seen)} distinct numbers in the prose, {len(missing)} not found in t
 print(", ".join(missing))
 
 # Abstract length (Section 9.2: 150 to 200 words).
-a = text[text.index("Abstract"):text.index(r"\newpage")]
-print("abstract words:", len(a.split()) - 2)
+a = text[text.index(r"\begin{abstract}"):text.index(r"\end{abstract}")]
+print("abstract words:", len(a.split()) - 1)

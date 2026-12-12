@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from analysis_common import (FIG_WIDTH, GPU_VERSIONS, INK_MUTED, VERSION_COLORS, VERSION_MARKERS,
+from analysis_common import (FIG_WIDTH, GPU_VERSIONS, fig_h, INK_MUTED, VERSION_COLORS, VERSION_MARKERS,
                              VERSION_NAMES, apply_style, load_configs, load_cpu, load_gpu,
                              only_ok, save_fig, save_table, sig3)
 
@@ -48,7 +48,7 @@ SWEEPS = [
 def sweep_figure(values, ylabel, name, ylog, sizes=None):
     # sizes: marker size per version, so series with identical values stay visible.
     sizes = sizes or {}
-    fig, axes = plt.subplots(2, 2, figsize=(FIG_WIDTH, 5.4))
+    fig, axes = plt.subplots(2, 2, figsize=(FIG_WIDTH, fig_h(5.4)))
     for ax, (title, xlabel, ids, xs) in zip(axes.flat, SWEEPS):
         for v in GPU_VERSIONS:
             ys = [values.at[c, v] if c in values.index else np.nan for c in ids]
@@ -78,7 +78,7 @@ sweep_figure(memory, "Peak memory (MB)", "fig02_setA_memory.png", True, sizes={1
 # Figures 3 and 4: Set B, batch 8, grouped bars
 # ---------------------------------------------------------------------------
 def setb_figure(values, ylabel, name):
-    fig, ax = plt.subplots(figsize=(FIG_WIDTH, 3.6))
+    fig, ax = plt.subplots(figsize=(FIG_WIDTH, fig_h(3.6) + 0.5 * (FIG_WIDTH < 6)))
     group = 0.82
     width = group / len(GPU_VERSIONS)
     x = np.arange(len(BATCH8))
@@ -114,7 +114,7 @@ series = [
     ("Fastest of V1-V3, end-to-end pinned", fast_pin, 3, "^"),
     ("V5 cuDNN, end-to-end pageable", e2e_page[5].reindex(set_a), 4, "D"),
 ]
-fig, ax = plt.subplots(figsize=(FIG_WIDTH, 4.2))
+fig, ax = plt.subplots(figsize=(FIG_WIDTH, fig_h(4.2) + 0.4 * (FIG_WIDTH < 6)))
 xs = cfg.loc[set_a, "gflop"].values
 for label, ys, slot, marker in series:
     ax.plot(xs, ys.values, color=VERSION_COLORS[slot], marker=marker, ms=5, lw=1.5,
@@ -156,7 +156,7 @@ save_table(pd.DataFrame(rows), args.tables, "tab_crossover.csv")
 # Figure 7: OpenMP scaling
 # ---------------------------------------------------------------------------
 v7 = cpu[cpu.version == 7]
-fig, ax = plt.subplots(figsize=(FIG_WIDTH, 3.6))
+fig, ax = plt.subplots(figsize=(FIG_WIDTH, fig_h(3.6) + 0.5 * (FIG_WIDTH < 6)))
 threads = [1, 4, 8, 12]
 ax.plot(threads, threads, color=INK_MUTED, lw=1, ls="--", label="Ideal (y = x)")
 for cid, slot, marker in (("A00", 1, "o"), ("B04", 2, "s")):

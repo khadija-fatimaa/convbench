@@ -24,17 +24,25 @@ INK = "#0b0b0b"
 INK_MUTED = "#52514e"
 GRID = "#e4e3df"
 GPU_VERSIONS = [1, 2, 3, 4, 5]
-FIG_WIDTH = 6.5   # inches (Section 7.4)
+# Figures are 6.5 in wide (Section 7.4). Set FIG_WIDTH=3.5 for a column of the IEEE format.
+FIG_WIDTH = float(os.environ.get("FIG_WIDTH", 6.5))
+FIG_SCALE = FIG_WIDTH / 6.5
+FONT = 10 if FIG_SCALE == 1 else 7
+
+
+def fig_h(height):
+    """Height for a figure designed at 6.5 in wide."""
+    return height * FIG_SCALE
 
 
 def apply_style():
     plt.rcParams.update({
-        "font.size": 10,
-        "axes.titlesize": 10,
-        "axes.labelsize": 10,
-        "xtick.labelsize": 9,
-        "ytick.labelsize": 9,
-        "legend.fontsize": 9,
+        "font.size": FONT,
+        "axes.titlesize": FONT,
+        "axes.labelsize": FONT,
+        "xtick.labelsize": FONT - 1,
+        "ytick.labelsize": FONT - 1,
+        "legend.fontsize": FONT - 1,
         "figure.dpi": 100,
         "savefig.dpi": 300,
         "axes.edgecolor": INK_MUTED,

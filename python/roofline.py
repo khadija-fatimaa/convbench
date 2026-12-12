@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from analysis_common import (FIG_WIDTH, GPU_VERSIONS, INK_MUTED, VERSION_COLORS, VERSION_MARKERS,
+from analysis_common import (FIG_SCALE, FIG_WIDTH, GPU_VERSIONS, fig_h, INK_MUTED, VERSION_COLORS, VERSION_MARKERS,
                              VERSION_NAMES, apply_style, load_configs, load_gpu, load_peaks,
                              only_ok, save_fig, save_table)
 
@@ -21,6 +21,7 @@ ap.add_argument("--tables", default="tables")
 args = ap.parse_args()
 
 apply_style()
+NOTE = 8 if FIG_SCALE == 1 else 6
 cfg = load_configs(args.configs)
 gpu = only_ok(load_gpu(args.results))
 peak_bw, peak_gf = load_peaks(args.results)
@@ -52,18 +53,18 @@ sel = table[table.config_id.isin(FIG_CONFIGS)]
 x_lo = min(sel.ai.min(), ridge) / 2
 x_hi = max(sel.ai.max(), ridge) * 2
 
-fig, ax = plt.subplots(figsize=(FIG_WIDTH, 4.6))
+fig, ax = plt.subplots(figsize=(FIG_WIDTH, fig_h(4.6) + 0.6 * (FIG_WIDTH < 6)))
 xs = np.array([x_lo, ridge])
 ax.plot(xs, peak_bw * xs, color=INK_MUTED, lw=1.5, zorder=2)
 ax.plot([ridge, x_hi], [peak_gf, peak_gf], color=INK_MUTED, lw=1.5, zorder=2)
 ax.axvline(ridge, color=INK_MUTED, lw=0.8, ls=":", zorder=1)
 ax.annotate(f"peak compute {peak_gf:,.0f} GFLOP/s", (ridge, peak_gf), xytext=(4, 4),
-            textcoords="offset points", ha="left", fontsize=8, color=INK_MUTED)
+            textcoords="offset points", ha="left", fontsize=NOTE, color=INK_MUTED)
 ax.annotate(f"peak bandwidth {peak_bw:.0f} GB/s", (x_lo, peak_bw * x_lo), xytext=(4, 9),
-            textcoords="offset points", ha="left", fontsize=8, color=INK_MUTED, rotation=33,
+            textcoords="offset points", ha="left", fontsize=NOTE, color=INK_MUTED, rotation=33 if FIG_SCALE == 1 else 30,
             rotation_mode="anchor")
 ax.annotate(f"ridge {ridge:.1f} FLOP/byte", (ridge, peak_gf * 0.0), xycoords=("data", "axes fraction"),
-            xytext=(3, 4), textcoords="offset points", fontsize=8, color=INK_MUTED)
+            xytext=(3, 4), textcoords="offset points", fontsize=NOTE, color=INK_MUTED)
 
 for v in GPU_VERSIONS:
     d = sel[sel.version == v]
@@ -81,7 +82,7 @@ for (cid, is_im2col), g in sel.groupby(["config_id", "group"]):
     top = g.loc[g.gflops.idxmax()]
     offset = LABEL_OFFSETS.get((cid, bool(is_im2col)), (0, 6))
     ax.annotate(cid, (top.ai, top.gflops), xytext=offset, textcoords="offset points",
-                ha="center", fontsize=7, color=INK_MUTED)
+                ha="center", fontsize=NOTE - 1, color=INK_MUTED)
 
 ax.set_xscale("log")
 ax.set_yscale("log")
